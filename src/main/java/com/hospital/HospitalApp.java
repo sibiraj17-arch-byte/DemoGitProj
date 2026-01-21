@@ -1,7 +1,6 @@
 package com.hospital;
 
 import com.hospital.config.DatabaseConnection;
-import com.hospital.model.Appointment;
 import com.hospital.model.User;
 import com.hospital.service.AppointmentService;
 import com.hospital.service.DoctorService;

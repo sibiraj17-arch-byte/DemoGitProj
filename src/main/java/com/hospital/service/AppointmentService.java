@@ -3,9 +3,7 @@ package com.hospital.service;
 import com.hospital.config.DatabaseConnection;
 import com.hospital.model.Appointment;
 import java.sql.*;
-
 public class AppointmentService {
-    
     public boolean bookAppointment(Appointment appointment) {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "INSERT INTO appointment (appointment_date, purpose, status, type, " +
@@ -27,7 +25,6 @@ public class AppointmentService {
         }
         return false;
     }
-    
     public void viewPatientAppointments(int patientId) {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "SELECT a.appointment_id, a.appointment_date, u.name as doctor_name, " +
@@ -40,13 +37,11 @@ public class AppointmentService {
                         "ORDER BY a.appointment_date DESC";
             PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, patientId);
-            ResultSet rs = pstmt.executeQuery();
-            
+            ResultSet rs = pstmt.executeQuery();           
             System.out.println("\n=== Your Appointments ===");
             System.out.printf("%-5s %-12s %-20s %-20s %-10s %-10s %-15s%n",
                             "ID", "Date", "Doctor", "Purpose", "Status", "Type", "Payment");
-            System.out.println("----------------------------------------------------------------------------------------");
-            
+            System.out.println("----------------------------------------------------------------------------------------");         
             boolean hasAppointments = false;
             while (rs.next()) {
                 hasAppointments = true;
@@ -66,8 +61,7 @@ public class AppointmentService {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-    }
-    
+    } 
     public boolean cancelAppointment(int appointmentId, int patientId) {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "UPDATE appointment SET status = 'CANCELLED' " +
@@ -83,7 +77,6 @@ public class AppointmentService {
         }
         return false;
     }
-    
     public boolean rescheduleAppointment(int appointmentId, int patientId, 
                                         Date newDate, int newScheduleId) {
         try (Connection conn = DatabaseConnection.getConnection()) {
@@ -102,7 +95,6 @@ public class AppointmentService {
         }
         return false;
     }
-    
     public void viewAllAppointments() {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "SELECT a.appointment_id, a.appointment_date, " +
@@ -116,13 +108,11 @@ public class AppointmentService {
                         "INNER JOIN users u2 ON ad.user_id = u2.user_id " +
                         "ORDER BY a.appointment_date DESC";
             Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql);
-            
+            ResultSet rs = stmt.executeQuery(sql);      
             System.out.println("\n=== All Appointments ===");
             System.out.printf("%-5s %-12s %-20s %-20s %-20s %-10s %-10s%n",
                             "ID", "Date", "Patient", "Doctor", "Purpose", "Status", "Type");
-            System.out.println("----------------------------------------------------------------------------------------------");
-            
+            System.out.println("----------------------------------------------------------------------------------------------");  
             while (rs.next()) {
                 System.out.printf("%-5d %-12s %-20s %-20s %-20s %-10s %-10s%n",
                     rs.getInt("appointment_id"),
@@ -131,8 +121,7 @@ public class AppointmentService {
                     rs.getString("doctor_name"),
                     rs.getString("purpose"),
                     rs.getString("status"),
-                    rs.getString("type"));
-            }
+                    rs.getString("type"));          }
         } catch (SQLException e) {
             e.printStackTrace();
         }

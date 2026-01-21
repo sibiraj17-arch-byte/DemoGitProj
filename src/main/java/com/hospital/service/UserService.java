@@ -2,6 +2,7 @@ package com.hospital.service;
 
 import com.hospital.config.DatabaseConnection;
 import com.hospital.model.User;
+
 import java.sql.*;
 
 public class UserService {
@@ -27,7 +28,6 @@ public class UserService {
         }
         return null;
     }
-    
     public boolean registerPatient(String name, String email, String password, 
                                   String phone, String address) {
         Connection conn = null;

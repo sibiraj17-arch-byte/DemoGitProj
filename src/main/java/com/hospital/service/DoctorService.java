@@ -1,10 +1,7 @@
 package com.hospital.service;
-
 import com.hospital.config.DatabaseConnection;
 import java.sql.*;
-
 public class DoctorService {
-    
     public void displayAllDoctors() {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "SELECT d.doctor_id, u.name, d.experience, d.specialization_id " +
@@ -18,7 +15,6 @@ public class DoctorService {
             System.out.printf("%-10s %-25s %-12s %-20s%n", 
                             "Doctor ID", "Name", "Experience", "Specialization");
             System.out.println("-------------------------------------------------------------------");
-            
             while (rs.next()) {
                 System.out.printf("%-10d %-25s %-12d %-20s%n",
                     rs.getInt("doctor_id"),
@@ -30,20 +26,17 @@ public class DoctorService {
             e.printStackTrace();
         }
     }
-    
     public void displayDoctorSchedule(int doctorId) {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "SELECT schedule_id, start_time, end_time, availability_status " +
                         "FROM schedule WHERE doctor_id = ?";
             PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, doctorId);
-            ResultSet rs = pstmt.executeQuery();
-            
+            ResultSet rs = pstmt.executeQuery();    
             System.out.println("\n=== Doctor Schedule ===");
             System.out.printf("%-12s %-12s %-12s %-20s%n", 
                             "Schedule ID", "Start Time", "End Time", "Status");
             System.out.println("-------------------------------------------------------------");
-            
             while (rs.next()) {
                 System.out.printf("%-12d %-12s %-12s %-20s%n",
                     rs.getInt("schedule_id"),
@@ -55,7 +48,6 @@ public class DoctorService {
             e.printStackTrace();
         }
     }
-    
     private String getSpecializationName(int specId) {
         switch(specId) {
             case 1: return "Cardiology";
@@ -66,7 +58,6 @@ public class DoctorService {
             default: return "General";
         }
     }
-    
     public boolean addDoctor(String name, String email, String password, 
                             int experience, int specializationId) {
         Connection conn = null;
